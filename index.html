@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming Gear Store - Chuột Gaming</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#101014;color:white;
+ line-height:1.6;
+}
+header{
+ background:#19191f;padding:18px 7%;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px;
+ position:sticky;top:0;z-index:10;
+ border-bottom:1px solid #333;
+}
+.logo{font-size:24px;font-weight:bold;color:#ff3434}
+nav a{color:white;text-decoration:none;margin:0 12px}
+nav a:hover{color:#ff3434}
+.hero{
+ padding:85px 8%;text-align:center;
+ background:linear-gradient(120deg,#25252c,#111115);
+}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero span{color:#ff3838}
+.hero p{color:#ccc;margin-bottom:25px}
+.btn{
+ display:inline-block;background:#e52d2d;color:white;
+ padding:12px 25px;border-radius:7px;
+ text-decoration:none;border:0;cursor:pointer;
+ font-weight:bold;
+}
+.btn:hover{background:#ff5555}
+section{padding:55px 7%}
+.section-title{text-align:center;font-size:30px;margin-bottom:30px}
+.products{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:25px;
+}
+.card{
+ background:#1c1c23;border-radius:12px;overflow:hidden;
+ border:1px solid #333;transition:.3s;
+}
+.card:hover{transform:translateY(-5px);border-color:#f33}
+.card img{width:100%;height:220px;object-fit:contain;background:#25252b;padding:15px}
+.card-content{padding:20px}
+.card h3{margin-bottom:8px}
+.price{color:#ff4545;font-size:23px;font-weight:bold;margin:12px 0}
+.specs{color:#bbb;font-size:14px;margin-bottom:15px}
+.specs p{margin:4px 0}
+.video{
+ max-width:850px;margin:auto;
+ aspect-ratio:16/9;
+}
+.video iframe{width:100%;height:100%;border:0;border-radius:12px}
+.about{text-align:center;color:#ccc;max-width:800px;margin:auto}
+.contact{
+ background:#1c1c23;border-radius:12px;
+ padding:30px;text-align:center;
+}
+.contact p{margin:12px 0;color:#ddd}
+.contact a{color:#ff5757;text-decoration:none}
+.cart{
+ position:fixed;right:20px;bottom:20px;
+ background:#e52d2d;padding:14px 20px;
+ border-radius:30px;z-index:20;
+}
+footer{text-align:center;padding:25px;background:#19191f;color:#aaa}
+@media(max-width:600px){
+ .hero h1{font-size:30px}
+ nav{display:flex;flex-wrap:wrap;gap:8px}
+ nav a{margin:0 5px}
+ section{padding:40px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">GAMING GEAR</div>
+ <nav>
+  <a href="#home">Trang chủ</a>
+  <a href="#products">Sản phẩm</a>
+  <a href="#video">Video</a>
+  <a href="#contact">Liên hệ</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <h1>NÂNG TẦM <span>TRẢI NGHIỆM GAMING</span></h1>
+ <p>Chuyên cung cấp chuột gaming và phụ kiện máy tính.</p>
+ <a href="#products" class="btn">KHÁM PHÁ SẢN PHẨM</a>
+</div>
+
+<section id="products">
+ <h2 class="section-title">SẢN PHẨM NỔI BẬT</h2>
+ <div class="products" id="product-list"></div>
+</section>
+
+<section id="video">
+ <h2 class="section-title">VIDEO GIỚI THIỆU</h2>
+ <div class="video">
+  <iframe
+   src="https://www.youtube.com/embed/VIDEO_ID"
+   title="Video giới thiệu chuột gaming"
+   allowfullscreen>
+  </iframe>
+ </div>
+</section>
+
+<section id="about">
+ <h2 class="section-title">VỀ CHÚNG TÔI</h2>
+ <div class="about">
+  <p>GAMING GEAR STORE chuyên giới thiệu và phân phối
+  các dòng chuột máy tính, chuột gaming và phụ kiện công nghệ.
+  Chúng tôi hướng đến sản phẩm chất lượng, thông tin minh bạch
+  và hỗ trợ khách hàng tận tình.</p>
+ </div>
+</section>
+
+<section id="contact">
+ <h2 class="section-title">LIÊN HỆ NHÂN VIÊN</h2>
+ <div class="contact">
+  <h3>Chúng tôi luôn sẵn sàng hỗ trợ!</h3>
+  <p>Hotline: <a href="tel:0900000000">0900 000 000</a></p>
+  <p>Zalo: <a href="https://zalo.me/0900000000" target="_blank">Chat với nhân viên</a></p>
+  <p>Facebook: <a href="https://m.me/yourpage" target="_blank">Nhắn tin Messenger</a></p>
+  <p>Email: <a href="mailto:shop@example.com">shop@example.com</a></p>
+  <a class="btn" href="https://zalo.me/0900000000" target="_blank">
+   TƯ VẤN NGAY
+  </a>
+ </div>
+</section>
+
+<footer>
+ <p>© 2026 GAMING GEAR STORE</p>
+ <p>Website giới thiệu và bán phụ kiện máy tính</p>
+</footer>
+
+<div class="cart">
+ 🛒 Giỏ hàng: <span id="cart-count">0</span>
+</div>
+
+<script>
+const products = [
+ {
+  name:"Logitech G102",
+  price:450000,
+  image:"https://images.unsplash.com/photo-1527814050087-3793815479db?w=700",
+  dpi:"200 - 8.000 DPI",
+  sensor:"Gaming Optical",
+  weight:"Khoảng 85g",
+  connection:"USB có dây"
+ },
+ {
+  name:"Razer DeathAdder",
+  price:890000,
+  image:"https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=700",
+  dpi:"Tùy phiên bản",
+  sensor:"Optical Sensor",
+  weight:"Tùy phiên bản",
+  connection:"Có dây"
+ },
+ {
+  name:"Gaming Mouse RGB",
+  price:590000,
+  image:"https://images.unsplash.com/photo-1613141412501-9012977f1969?w=700",
+  dpi:"Tùy phiên bản",
+  sensor:"Optical",
+  weight:"Tùy phiên bản",
+  connection:"USB"
+ }
+];
+
+let cartCount = 0;
+
+function renderProducts(){
+ const list = document.getElementById("product-list");
+ list.innerHTML = products.map((p,i)=>`
+  <div class="card">
+   <img src="${p.image}" alt="${p.name}"
+    onerror="this.src='https://placehold.co/600x400/222222/ffffff?text=Gaming+Mouse'">
+   <div class="card-content">
+    <h3>${p.name}</h3>
+    <div class="price">${p.price.toLocaleString("vi-VN")}đ</div>
+    <div class="specs">
+     <p>🎯 DPI: ${p.dpi}</p>
+     <p>⚙️ Cảm biến: ${p.sensor}</p>
+     <p>⚖️ Trọng lượng: ${p.weight}</p>
+     <p>🔌 Kết nối: ${p.connection}</p>
+    </div>
+    <button class="btn" onclick="addCart()">Thêm vào giỏ</button>
+    <a class="btn" href="https://zalo.me/0900000000"
+       target="_blank">Đặt hàng</a>
+   </div>
+  </div>
+ `).join("");
+}
+
+function addCart(){
+ cartCount++;
+ document.getElementById("cart-count").textContent=cartCount;
+ alert("Đã thêm sản phẩm vào giỏ hàng!");
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
